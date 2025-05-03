@@ -21,7 +21,7 @@ GET /tienda/productos/seccion/{nombre} Listar productos de una sección
 GET /tienda/secciones Listar todas las seccionesPOST/tienda/productos/comprar Comprar un producto
 GET /tienda/productos Listar todos los productos
 ```
-#usuarios
+# usuarios
 ```
 POST /usuarios/register Crea al usuario
 POST /usuarios/login Login usuario
