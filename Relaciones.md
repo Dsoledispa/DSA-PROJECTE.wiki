@@ -1,14 +1,3 @@
 ```
-<html>
-<body>
-<!--StartFragment--><html><head></head><body>
-Cardinalidad | Ejemplo | ¿Cómo lo representas en Java?
--- | -- | --
-1 a 1 | Usuario → Perfil | private Perfil perfil;
-1 a muchos | Usuario → Partida | private List<Partida> partidas;
-Muchos a 1 | Objeto → Categoria | private CategoriaObjeto categoria;
-
-</body></html><!--EndFragment-->
-</body>
-</html>
+![image](https://github.com/user-attachments/assets/b9e919ed-4920-451b-89a4-79a7d3a81563)
 ```
