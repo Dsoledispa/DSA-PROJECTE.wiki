@@ -1,4 +1,7 @@
 ```
+-- Eliminar la base de datos si ya existe
+DROP DATABASE IF EXISTS db_juego;
+
 -- Crear base de datos
 CREATE DATABASE db_juego;
 
@@ -6,7 +9,7 @@ USE db_juego;
 
 -- Tabla de categorías de objetos
 CREATE TABLE categoria_objeto (
-    id_categoria INT AUTO_INCREMENT PRIMARY KEY,
+    id_categoria VARCHAR(100) PRIMARY KEY,
     nombre VARCHAR(100) NOT NULL UNIQUE
 );
 
@@ -17,7 +20,7 @@ CREATE TABLE objeto (
     precio INT NOT NULL,
     imagen VARCHAR(255),
     descripcion TEXT,
-    id_categoria INT NOT NULL,
+    id_categoria VARCHAR(100) NOT NULL,
     FOREIGN KEY (id_categoria) REFERENCES categoria_objeto(id_categoria)
 );
 
@@ -46,11 +49,11 @@ CREATE TABLE inventario (
     FOREIGN KEY (id_objeto) REFERENCES objeto(id_objeto)
 );
 
--- Insertar categorías iniciales
-INSERT INTO categoria_objeto (nombre) VALUES 
-('ARMAS'),
-('ARMADURAS'),
-('POCIONES');
+-- Insertar categorías iniciales (con IDs definidos manualmente)
+INSERT INTO categoria_objeto (id_categoria, nombre) VALUES 
+('1', 'ARMAS'),
+('2', 'ARMADURAS'),
+('3', 'POCIONES');
 
 -- Insertar usuarios de prueba
 INSERT INTO usuario (nombreUsu, password) VALUES
@@ -59,12 +62,13 @@ INSERT INTO usuario (nombreUsu, password) VALUES
 ('Miguel', '1234'),
 ('Diego', '1234');
 
--- Insertar productos de prueba (con ids simples para ejemplo)
+-- Insertar productos de prueba (con IDs simples para ejemplo)
 INSERT INTO objeto (id_objeto, nombre, precio, imagen, descripcion, id_categoria) VALUES
-('1', 'Espada', 30, '/img/espada.jpg', 'Una espada', (SELECT id_categoria FROM categoria_objeto WHERE nombre = 'ARMAS')),
-('2', 'Armadura', 50, '/img/armadura.png', 'Una armadura', (SELECT id_categoria FROM categoria_objeto WHERE nombre = 'ARMADURAS')),
-('3', 'Poción', 20, '/img/pocion.png', 'Una pocion', (SELECT id_categoria FROM categoria_objeto WHERE nombre = 'POCIONES'));
+('1', 'Espada', 30, '/img/espada.jpg', 'Una espada', '1'),
+('2', 'Armadura', 50, '/img/armadura.png', 'Una armadura', '2'),
+('3', 'Poción', 20, '/img/pocion.png', 'Una pocion', '3');
 
--- Nota: las partidas e inventario las crearás dinámicamente desde la app
+-- Nota: Las partidas e inventario se insertan desde la aplicación
+
 
 ```
