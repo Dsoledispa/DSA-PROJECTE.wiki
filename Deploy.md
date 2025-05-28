@@ -1,17 +1,4 @@
 # DEPLOY
-## Servidor
-```
-ssh dsa@10.4.120.101
-Mazinger72
-cd DSA-PROJECTE
-```
-## GIT
-```
-git branch -D deploy-db
-git fetch origin deploy-db:deploy-db
-mysql -u root -p db_juego < src/main/java/edu/upc/dsa/db/juego.sql
-```
-
 ## Configuracion
 ### Main
 ```
@@ -40,12 +27,22 @@ const baseUrl = isEmulator ? "http://10.0.2.2:8080/dsaApp" : "https://dsa1.upc.e
 ```
 const BASE_URL = isEmulator ? "http://10.0.2.2:8080/dsaApp" : "https://dsa1.upc.edu/dsaApp";
 ```
-
+## Servidor
+```
+ssh dsa@10.4.120.101
+Mazinger72
+cd DSA-PROJECTE
+```
+## GIT
+```
+git branch -D deploy-db
+git fetch origin deploy-db:deploy-db
+mysql -u root -p db_juego < src/main/java/edu/upc/dsa/db/juego.sql
+```
 ## MVN
 ```
 mvn compile
 mvn clean
 mvn test
 sudo mvn exec:java
-
 ```
