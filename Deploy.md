@@ -41,6 +41,7 @@ mysql -u root -p db_juego < src/main/java/edu/upc/dsa/db/juego.sql
 ```
 ## MVN
 ```
+git checkout deploy-db
 mvn compile
 mvn clean
 mvn test
