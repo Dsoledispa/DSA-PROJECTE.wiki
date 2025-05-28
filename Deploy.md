@@ -28,6 +28,18 @@ servers = {
 private static final String USER = "root";
 private static final String PASS = "Mazinger72";
 ```
+### SWAGGER (js)
+```
+url: "https://dsa1.upc.edu/dsaApp/openapi.json",
+```
+### LOGIN JS
+```
+const baseUrl = isEmulator ? "http://10.0.2.2:8080/dsaApp" : "https://dsa1.upc.edu/dsaApp";
+```
+### WEB JS
+```
+const BASE_URL = isEmulator ? "http://10.0.2.2:8080/dsaApp" : "https://dsa1.upc.edu/dsaApp";
+```
 
 ## MVN
 ```
