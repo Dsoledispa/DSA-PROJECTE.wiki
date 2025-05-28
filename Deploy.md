@@ -1,3 +1,18 @@
+### DEPLOY
+## Servidor
+```
+ssh dsa@10.4.120.101
+Mazinger72
+cd DSA-PROJECTE
+```
+## GIT
+```
+git branch -D deploy-db
+git fetch origin deploy-db:deploy-db
+mysql -u root -p db_juego < src/main/java/edu/upc/dsa/db/juego.sql
+```
+
+## Configuracion
 ### Main
 ```
 public static final String BASE_URI = "http://192.168.10.92:8080/dsaApp/";
@@ -12,4 +27,13 @@ servers = {
 ```
 private static final String USER = "root";
 private static final String PASS = "Mazinger72";
+```
+
+## MVN
+```
+mvn compile
+mvn clean
+mvn test
+sudo mvn exec:java
+
 ```
