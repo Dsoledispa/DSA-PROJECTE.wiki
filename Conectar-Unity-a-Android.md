@@ -18,4 +18,24 @@ En settings.gradle, ponemos lo siguiente
 include ':app', ':unityLibrary'
 project(':unityLibrary').projectDir = new File(rootProject.projectDir, 'unityLibrary')
 ```
+En el build.gradle (ANDROID-PROYECTO)
 
+```
+allprojects {
+    repositories {
+        google()
+        jcenter()
+        flatDir {
+            dirs 'libs'
+        }
+    }
+}
+
+```
+En build.gradle (:app)
+```
+implementation project(':unityLibrary')
+minSdkVersion 23
+
+```
+Compilamos
