@@ -38,4 +38,12 @@ implementation project(':unityLibrary')
 minSdkVersion 23
 
 ```
-Compilamos
+Sync Project with Gradle Files
+Petara, pero ya tenemos acceso al build.gradle de unityLibrary en android
+En este fichero, antes de android {}
+```
+def unityStreamingAssets = ""
+apply from: file("$rootDir/shared/keepUnitySymbols.gradle")
+
+```
+
