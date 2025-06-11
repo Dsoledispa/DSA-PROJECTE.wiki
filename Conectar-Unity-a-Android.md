@@ -46,4 +46,22 @@ def unityStreamingAssets = ""
 apply from: file("$rootDir/shared/keepUnitySymbols.gradle")
 
 ```
+A este punto se deberia haber compilado el gradle con exito
+Ahora en el AndroidManifest de app
+```
+<activity android:name="com.unity3d.player.UnityPlayerActivity"
+    android:label="UnityGame"
+    android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
+    android:launchMode="singleTask"
+    android:hardwareAccelerated="true"
+    android:theme="@android:style/Theme.NoTitleBar.Fullscreen"/>
 
+```
+Creo el boton de partida y lo conecto en PartidaActivity
+```
+//Ir a Partida
+            btnPartida.setOnClickListener(v -> {
+                Intent intent = new Intent(PartidaActivity.this, UnityPlayerActivity.class);
+                startActivity(intent);
+            });
+```
