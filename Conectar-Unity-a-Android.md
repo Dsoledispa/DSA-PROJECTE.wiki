@@ -5,7 +5,8 @@ Cerramos la pestaña.
 Desplegamos Edit, y clickamos Ploject Settings
 Entramos al menu que esta a la izquierda, a Player, dentro de Settings for Android, desplegamos Other Settings
 En application Entry Point
-Desmarcamos GameActivity y marcamos Activity, cerramos y volvemos a Build Profiles
+Desmarcamos GameActivity y marcamos Activity,
+en Configuration/Target Architectures marcamos las tres casillas, cerramos y volvemos a Build Profiles
 Le damos a export, a una carpeta vacia.
 Dentro de esa carpeta se habran generado dos carpetas, shared y unityLibrary
 copiamos esas dos carpetas en ANDROID-PROYECTO, a mismo nivel que app, build, gradle, etc...
