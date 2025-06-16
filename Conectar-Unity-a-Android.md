@@ -63,7 +63,7 @@ Creo el boton de partida y lo conecto en PartidaActivity
 LinearLayout btnJuego = findViewById(R.id.btnJuego);
 // Configurar clicl listerer para Juego
             btnJuego.setOnClickListener(v -> {
-                Intent intent = new Intent(PartidaActivity.this, InventarioActivity.class);
+                Intent intent = new Intent(PartidaActivity.this, UnityPlayerActivity.class);
                 startActivity(intent);
             });
 ```
