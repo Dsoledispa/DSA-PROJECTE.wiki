@@ -60,9 +60,10 @@ Ahora en el AndroidManifest de app
 ```
 Creo el boton de partida y lo conecto en PartidaActivity
 ```
-//Ir a Partida
-            btnPartida.setOnClickListener(v -> {
-                Intent intent = new Intent(PartidaActivity.this, UnityPlayerActivity.class);
+LinearLayout btnJuego = findViewById(R.id.btnJuego);
+// Configurar clicl listerer para Juego
+            btnJuego.setOnClickListener(v -> {
+                Intent intent = new Intent(PartidaActivity.this, InventarioActivity.class);
                 startActivity(intent);
             });
 ```
