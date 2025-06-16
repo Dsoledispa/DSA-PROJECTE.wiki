@@ -50,15 +50,113 @@ apply from: file("$rootDir/shared/keepUnitySymbols.gradle")
 A este punto se deberia haber compilado el gradle con exito
 Ahora en el AndroidManifest de app
 ```
-<activity android:name="com.unity3d.player.UnityPlayerActivity"
-    android:label="UnityGame"
-    android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
-    android:launchMode="singleTask"
-    android:hardwareAccelerated="true"
-    android:theme="@android:style/Theme.NoTitleBar.Fullscreen"/>
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="dsa.upc.edu.listapp">
 
-xmlns:tools="http://schemas.android.com/tools"
-    >
+    <!-- Permiso necesario para las llamadas HTTP -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application
+        android:allowBackup="true"
+        android:usesCleartextTraffic="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:extractNativeLibs="true"
+        android:theme="@style/AppTheme">
+
+        <!-- Splash como actividad inicial -->
+        <activity
+            android:name=".SplashActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".LoginActivity"
+            android:exported="true" />
+
+        <activity
+            android:name=".StoreActivity"
+            android:exported="true" />
+
+        <activity
+            android:name=".RegisterActivity"
+            android:exported="true" />
+
+        <activity
+            android:name=".SectionActivity"
+            android:exported="true" />
+
+        <activity
+            android:name=".PerfilActivity"
+            android:exported="true" />
+
+        <activity
+            android:name=".PartidasMenuActivity"
+            android:exported="true" />
+
+        <activity
+            android:name=".CarritoActivity"
+            android:exported="true" />
+
+        <activity
+            android:name=".InventarioActivity"
+            android:exported="true" />
+
+        <activity
+            android:name=".RandomActivity"
+            android:exported="true" />
+
+        <activity
+            android:name=".PartidaActivity"
+            android:exported="true" />
+
+        <activity
+            android:name=".VideoActivity"
+            android:exported="true" />
+
+        <activity
+            android:name=".FaqActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ReportDenunciaActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".DenunciaListActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ConsultasActivity"
+            android:label="Consultas"
+            android:exported="true"
+            android:parentActivityName=".PartidasMenuActivity">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".PartidasMenuActivity" />
+        </activity>
+
+        <activity
+            android:name="com.unity3d.player.UnityPlayerActivity"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
+            android:hardwareAccelerated="true"
+            android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
+            android:screenOrientation="landscape"
+            android:exported="true"
+            tools:replace="android:configChanges,android:hardwareAccelerated,android:theme,android:screenOrientation" />
+
+    </application>
+
+</manifest>
 
 ```
 Creo el boton de partida y lo conecto en PartidaActivity
