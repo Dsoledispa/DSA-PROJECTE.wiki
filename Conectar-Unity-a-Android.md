@@ -57,6 +57,9 @@ Ahora en el AndroidManifest de app
     android:hardwareAccelerated="true"
     android:theme="@android:style/Theme.NoTitleBar.Fullscreen"/>
 
+xmlns:tools="http://schemas.android.com/tools"
+    >
+
 ```
 Creo el boton de partida y lo conecto en PartidaActivity
 ```
